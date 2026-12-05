@@ -35,6 +35,15 @@
   line-height: 1.7;
 }
 
+/* Search Form */
+.dictionary-search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 750px;
+  margin: 25px auto 35px;
+}
+
 .dictionary-search {
   max-width: 750px;
   margin: 0 auto 35px;
@@ -47,6 +56,13 @@
   align-items: center;
   gap: 12px;
   box-shadow: 0 5px 18px rgba(30, 90, 130, 0.04);
+}
+
+.dictionary-search-form .dictionary-search {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
 }
 
 .dictionary-search > span {
@@ -70,6 +86,33 @@
   cursor: pointer;
 }
 
+.dictionary-search-btn {
+  color: #fff;
+  cursor: pointer;
+  background: #3978e8;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 80px;
+  height: 58px;
+  margin: 0;
+  flex-shrink: 0;
+  align-self: center;
+  transition: all .2s;
+}
+
+.dictionary-search-btn:hover {
+  background: #2863c9;
+}
+
+.dictionary-search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Dictionary Content */
 .dictionary-content {
   max-width: 1100px;
   margin: auto;
@@ -164,6 +207,7 @@
   color: #239ed5;
 }
 
+/* Dictionary Details */
 .dictionary-details {
   display: flex;
   flex-direction: column;
@@ -248,6 +292,7 @@
   margin-top: 25px;
 }
 
+/* Placeholder */
 .dictionary-placeholder,
 .dictionary-empty {
   height: 100%;
@@ -280,32 +325,7 @@
   max-width: 280px;
 }
 
-@media (max-width: 800px) {
-  .dictionary-content {
-    grid-template-columns: 1fr;
-  }
-
-  .dictionary-results,
-  .dictionary-details {
-    min-height: auto;
-  }
-}
-
-@media (max-width: 550px) {
-  .dictionary-page {
-    padding: 30px 4%;
-  }
-
-  .dictionary-header h1 {
-    font-size: 27px;
-  }
-
-  .dictionary-results,
-  .dictionary-details {
-    padding: 18px;
-  }
-}
-
+/* Save Word */
 .save-word-btn {
   width: 100%;
   padding: 14px 20px;
@@ -339,37 +359,7 @@
   font-weight: 600;
 }
 
-.dictionary-search-form {
-  display: flex;
-  gap: 12px;
-  margin: 25px 0;
-}
-
-.dictionary-search-form .dictionary-search {
-  flex: 1;
-  min-width: 0;
-}
-
-.dictionary-search-btn {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 10px;
-  background: #3978e8;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.dictionary-search-btn:hover {
-  background: #2863c9;
-}
-
-.dictionary-search-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
+/* Status and Errors */
 .dictionary-status,
 .dictionary-error,
 .dictionary-placeholder {
@@ -394,6 +384,7 @@
   line-height: 1.6;
 }
 
+/* Word Items */
 .word-item.selected {
   border: 2px solid #3978e8;
 }
@@ -430,12 +421,46 @@
   font-weight: 600;
 }
 
+/* Tablet */
+@media (max-width: 800px) {
+  .dictionary-content {
+    grid-template-columns: 1fr;
+  }
+
+  .dictionary-results,
+  .dictionary-details {
+    min-height: auto;
+  }
+}
+
+/* Mobile */
 @media (max-width: 600px) {
   .dictionary-search-form {
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dictionary-search-form .dictionary-search {
+    width: 100%;
   }
 
   .dictionary-search-btn {
     width: 100%;
   }
 }
+
+@media (max-width: 550px) {
+  .dictionary-page {
+    padding: 30px 4%;
+  }
+
+  .dictionary-header h1 {
+    font-size: 27px;
+  }
+
+  .dictionary-results,
+  .dictionary-details {
+    padding: 18px;
+  }
+}
+
